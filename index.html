@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ 神秘命運占卜所 ✨</title>
+  <meta name="description" content="探索你的命運！透過神秘占卜揭開今日運勢，涵蓋工作、愛情、學業、金錢等全方位解析。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 星空背景 Canvas -->
+  <canvas id="starsCanvas"></canvas>
+
+  <div class="container">
+    <!-- 首頁區塊 -->
+    <header id="hero">
+      <div class="logo">🔮</div>
+      <h1>神秘命運占卜所</h1>
+      <p class="subtitle">探索你的命運軌跡，揭開今日的運勢密碼</p>
+      <p class="intro">集中你的心念，讓命運之輪為你轉動。<br>點擊下方按鈕，開啟屬於你的神秘占卜之旅。</p>
+      <button id="startBtn" class="btn-primary">
+        <span class="btn-icon">✨</span>
+        開始占卜
+        <span class="btn-icon">✨</span>
+      </button>
+    </header>
+
+    <!-- 占卜互動區塊 -->
+    <section id="divination" class="hidden">
+      <h2>🌙 選擇你的命運之石 🌙</h2>
+      <p class="instruction">靜下心來，感受每顆水晶的能量，<br>選擇最吸引你的那一顆。</p>
+      <div id="crystalGrid" class="crystal-grid">
+        <!-- JS 動態生成水晶按鈕 -->
+      </div>
+    </section>
+
+    <!-- 占卜過程動畫區塊 -->
+    <section id="loading" class="hidden">
+      <div class="loading-orb">
+        <span class="orb-emoji">🔮</span>
+      </div>
+      <p class="loading-text">命運之輪正在轉動中...</p>
+    </section>
+
+    <!-- 結果區塊 -->
+    <section id="result" class="hidden">
+      <div class="result-card">
+        <div class="result-badge" id="resultBadge"></div>
+        <h2 class="result-title" id="resultTitle"></h2>
+        <p class="result-desc" id="resultDesc"></p>
+
+        <div class="aspects">
+          <div class="aspect">
+            <span class="aspect-icon">💼</span>
+            <span class="aspect-label">工作</span>
+            <div class="stars" id="workStars"></div>
+            <p class="aspect-text" id="workText"></p>
+          </div>
+          <div class="aspect">
+            <span class="aspect-icon">📚</span>
+            <span class="aspect-label">學業</span>
+            <div class="stars" id="studyStars"></div>
+            <p class="aspect-text" id="studyText"></p>
+          </div>
+          <div class="aspect">
+            <span class="aspect-icon">❤️</span>
+            <span class="aspect-label">愛情</span>
+            <div class="stars" id="loveStars"></div>
+            <p class="aspect-text" id="loveText"></p>
+          </div>
+          <div class="aspect">
+            <span class="aspect-icon">💰</span>
+            <span class="aspect-label">金錢</span>
+            <div class="stars" id="moneyStars"></div>
+            <p class="aspect-text" id="moneyText"></p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <span class="quote-mark">"</span>
+          <p class="quote-text" id="quoteText"></p>
+          <span class="quote-mark">"</span>
+        </div>
+
+        <button id="retryBtn" class="btn-primary">
+          <span class="btn-icon">🔄</span>
+          再占卜一次
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <p>✨ 神秘命運占卜所 · 僅供娛樂 ✨</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

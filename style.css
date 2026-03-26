@@ -1,0 +1,454 @@
+/* ========================================
+   全域樣式與色彩系統
+   ======================================== */
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-card: #1a1a3e;
+  --bg-card-hover: #22224e;
+  --text-primary: #e8e8f4;
+  --text-secondary: #a8a8c8;
+  --accent-gold: #f0c040;
+  --accent-purple: #9b59f0;
+  --accent-blue: #5b7ff0;
+  --accent-pink: #f05b9b;
+  --glow-gold: rgba(240, 192, 64, 0.4);
+  --glow-purple: rgba(155, 89, 240, 0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+/* ========================================
+   星空 Canvas 背景
+   ======================================== */
+#starsCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========================================
+   容器
+   ======================================== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================================
+   首頁 Hero 區塊
+   ======================================== */
+#hero {
+  text-align: center;
+  padding: 60px 0 40px;
+  animation: fadeInUp 0.8s ease;
+}
+
+.logo {
+  font-size: 72px;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px var(--glow-purple));
+}
+
+h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: var(--accent-gold);
+  font-size: 1rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.intro {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 36px;
+  line-height: 2;
+}
+
+/* ========================================
+   按鈕
+   ======================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bg-primary);
+  background: linear-gradient(135deg, var(--accent-gold), #e6a800);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 4px 20px var(--glow-gold);
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 30px var(--glow-gold);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+/* ========================================
+   占卜互動區（水晶選擇）
+   ======================================== */
+#divination {
+  text-align: center;
+  padding: 40px 0;
+  width: 100%;
+  animation: fadeInUp 0.6s ease;
+}
+
+#divination h2 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.instruction {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+}
+
+.crystal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.crystal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 10px;
+  background: var(--bg-card);
+  border: 2px solid rgba(155, 89, 240, 0.2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 2.4rem;
+  color: var(--text-primary);
+}
+
+.crystal-btn .crystal-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.crystal-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-purple);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 24px var(--glow-purple);
+}
+
+.crystal-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.crystal-btn.selected {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 20px var(--glow-gold);
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   載入動畫
+   ======================================== */
+#loading {
+  text-align: center;
+  padding: 80px 0;
+  animation: fadeInUp 0.4s ease;
+}
+
+.loading-orb {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 89, 240, 0.2), transparent);
+  animation: spin 2s linear infinite;
+  position: relative;
+}
+
+.loading-orb::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--accent-purple);
+  border-right-color: var(--accent-gold);
+  animation: spin 1.5s linear infinite reverse;
+}
+
+.orb-emoji {
+  font-size: 3rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.loading-text {
+  color: var(--accent-purple);
+  font-size: 1rem;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   結果卡片
+   ======================================== */
+#result {
+  width: 100%;
+  padding: 20px 0;
+  animation: fadeInUp 0.6s ease;
+}
+
+.result-card {
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-secondary));
+  border: 1px solid rgba(155, 89, 240, 0.25);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.result-badge {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px var(--glow-gold));
+}
+
+.result-title {
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.result-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+  padding: 0 8px;
+}
+
+/* ========================================
+   各面向分析
+   ======================================== */
+.aspects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.aspect {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  padding: 16px 12px;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+.aspect:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.aspect-icon {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.aspect-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.stars {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+.aspect-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ========================================
+   結語引用框
+   ======================================== */
+.quote-box {
+  background: linear-gradient(135deg, rgba(155, 89, 240, 0.12), rgba(240, 192, 64, 0.08));
+  border-left: 3px solid var(--accent-purple);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 20px;
+  margin: 0 auto 28px;
+  max-width: 420px;
+  position: relative;
+}
+
+.quote-mark {
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+  opacity: 0.6;
+  line-height: 1;
+}
+
+.quote-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-style: italic;
+  padding: 4px 0;
+}
+
+/* ========================================
+   頁尾
+   ======================================== */
+footer {
+  margin-top: auto;
+  padding: 30px 0 10px;
+  text-align: center;
+}
+
+footer p {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+/* ========================================
+   工具類
+   ======================================== */
+.hidden {
+  display: none !important;
+}
+
+/* ========================================
+   動畫
+   ======================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px var(--glow-gold); }
+  50% { box-shadow: 0 0 35px var(--glow-gold); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes slideInAspect {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aspect {
+  animation: slideInAspect 0.5s ease both;
+}
+
+.aspect:nth-child(1) { animation-delay: 0.1s; }
+.aspect:nth-child(2) { animation-delay: 0.2s; }
+.aspect:nth-child(3) { animation-delay: 0.3s; }
+.aspect:nth-child(4) { animation-delay: 0.4s; }
+
+/* ========================================
+   響應式
+   ======================================== */
+@media (max-width: 400px) {
+  h1 { font-size: 1.6rem; }
+  .crystal-grid { gap: 10px; }
+  .crystal-btn { padding: 14px 6px; font-size: 2rem; }
+  .aspects { grid-template-columns: 1fr; }
+  .result-card { padding: 24px 16px; }
+}
